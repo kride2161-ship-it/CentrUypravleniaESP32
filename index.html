@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home Assistent — Умный дом (BLE)</title>
+  <title>Home Assistent — Умный дом (ASUNCOS)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -18,18 +18,18 @@
     };
   </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.24);
-      --glass-bg-strong: rgba(255, 255, 255, 0.36);
-      --glass-border: rgba(255, 255, 255, 0.58);
-      --glass-shadow: 0 12px 36px rgba(15, 58, 128, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+      --glass-bg: rgba(255, 255, 255, 0.28);
+      --glass-bg-strong: rgba(255, 255, 255, 0.46);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-shadow: 0 14px 40px rgba(15, 58, 128, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
     }
     .dark {
-      --glass-bg: rgba(13, 34, 74, 0.34);
-      --glass-bg-strong: rgba(18, 46, 98, 0.48);
-      --glass-border: rgba(147, 197, 253, 0.28);
-      --glass-shadow: 0 14px 40px rgba(2, 10, 28, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      --glass-bg: rgba(13, 34, 74, 0.38);
+      --glass-bg-strong: rgba(18, 46, 98, 0.58);
+      --glass-border: rgba(147, 197, 253, 0.30);
+      --glass-shadow: 0 16px 44px rgba(2, 10, 28, 0.58), inset 0 1px 1px rgba(255, 255, 255, 0.20);
     }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -38,15 +38,15 @@
     }
     .bg-app-light {
       background:
-        radial-gradient(circle at 12% 10%, rgba(249, 115, 22, 0.24), transparent 36%),
-        radial-gradient(circle at 88% 14%, rgba(37, 99, 235, 0.25), transparent 40%),
-        radial-gradient(circle at 52% 86%, rgba(251, 146, 60, 0.20), transparent 44%),
+        radial-gradient(circle at 12% 10%, rgba(249, 115, 22, 0.26), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(37, 99, 235, 0.26), transparent 40%),
+        radial-gradient(circle at 52% 86%, rgba(251, 146, 60, 0.22), transparent 44%),
         linear-gradient(150deg, #ffffff 0%, #eff6ff 48%, #fff7ed 100%);
     }
     .bg-app-dark {
       background:
-        radial-gradient(circle at 14% 12%, rgba(249, 115, 22, 0.24), transparent 38%),
-        radial-gradient(circle at 85% 16%, rgba(59, 130, 246, 0.30), transparent 42%),
+        radial-gradient(circle at 14% 12%, rgba(249, 115, 22, 0.25), transparent 38%),
+        radial-gradient(circle at 85% 16%, rgba(59, 130, 246, 0.32), transparent 42%),
         radial-gradient(circle at 50% 88%, rgba(234, 88, 12, 0.18), transparent 45%),
         linear-gradient(155deg, #061229 0%, #0b1f47 52%, #131c36 100%);
     }
@@ -55,9 +55,9 @@
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      backdrop-filter: blur(4px) saturate(165%);
-      -webkit-backdrop-filter: blur(4px) saturate(165%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+      backdrop-filter: blur(8px) saturate(175%);
+      -webkit-backdrop-filter: blur(8px) saturate(175%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease;
     }
     .liquid-glass::before {
       content: '';
@@ -65,47 +65,25 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.52) 0%,
-        rgba(255, 255, 255, 0.12) 28%,
-        rgba(249, 115, 22, 0.08) 65%,
-        rgba(37, 99, 235, 0.14) 100%
-      );
-      opacity: 0.85;
+      background: linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.10) 35%, rgba(249,115,22,0.08) 70%, rgba(37,99,235,0.14) 100%);
     }
     .liquid-glass-menu {
       background: var(--glass-bg-strong);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 20px 50px rgba(10, 35, 85, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(5px) saturate(180%);
-      -webkit-backdrop-filter: blur(5px) saturate(180%);
+      box-shadow: 0 24px 60px rgba(10, 35, 85, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px) saturate(185%);
+      -webkit-backdrop-filter: blur(12px) saturate(185%);
     }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+    @keyframes sheetSlideUp {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .animate-pop { animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    @keyframes pulseRing {
-      0% { transform: scale(0.92); opacity: 0.85; }
-      70% { transform: scale(1.22); opacity: 0; }
-      100% { transform: scale(1.22); opacity: 0; }
+    .animate-sheet { animation: sheetSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes floatTherm {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
-    .alarm-pulse::after {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 9999px;
-      border: 2px solid #ef4444;
-      animation: pulseRing 1.4s infinite;
-    }
-    @keyframes loupeFloat {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      25% { transform: translate(6px, -4px) rotate(8deg); }
-      50% { transform: translate(0, -8px) rotate(0deg); }
-      75% { transform: translate(-6px, -4px) rotate(-8deg); }
-    }
-    .loupe-anim { animation: loupeFloat 1.6s ease-in-out infinite; }
+    .float-icon { animation: floatTherm 2.4s ease-in-out infinite; }
   </style>
 </head>
 <body class="bg-app-light text-slate-900 dark:bg-app-dark dark:text-white antialiased selection:bg-orange-500 selection:text-white">
@@ -113,306 +91,193 @@
     <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <header class="sticky top-0 z-30 px-4 sm:px-6 pt-4 pb-2">
       <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 via-blue-500 to-orange-500 flex items-center justify-center text-white shadow-lg shadow-blue-600/25 shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 10.5L12 3l9 7.5" />
-              <path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
-              <circle cx="12" cy="14" r="2" />
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 via-blue-500 to-orange-500 flex items-center justify-center text-white shadow-lg shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
             </svg>
           </div>
           <div class="min-w-0">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight truncate">
-              Home <span class="text-orange-500">Assistent</span>
+              Home <span class="text-orange-500">Assistent</span> <span class="text-xs font-bold opacity-60">3.4v</span>
             </h1>
             <div class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-blue-200/80 truncate">
               <span id="hub-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-              <span id="hub-status-text">Bluetooth не подключён</span>
+              <span id="hub-status-text">Хаб не подключён</span>
             </div>
           </div>
         </div>
 
-        <div class="relative flex items-center gap-2 shrink-0">
-          <!-- Кнопка прямого подключения Bluetooth -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Поиск ближайшего хаба -->
           <button
-            id="btn-ble-top"
             type="button"
-            onclick="connectArduinoBluetooth()"
-            title="Подключить Arduino Uno R4 WiFi по Bluetooth"
-            class="h-11 px-3 rounded-2xl liquid-glass flex items-center gap-1.5 text-xs font-extrabold text-blue-700 dark:text-blue-200 cursor-pointer hover:scale-105 active:scale-95"
+            onclick="findNearestHub()"
+            class="h-11 px-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-orange-500 text-white text-xs font-extrabold shadow-lg cursor-pointer hover:scale-105 active:scale-95 transition-transform"
           >
-            <svg class="w-4 h-4 text-blue-600 dark:text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m7 7 10 10-5 5V2l5 5L7 17" />
-            </svg>
-            <span id="ble-btn-label" class="hidden sm:inline">BLE Хаб</span>
+            Найти хаб рядом
           </button>
 
+          <!-- Режим охраны -->
           <button
-            id="btn-security-top"
+            id="btn-guard-top"
             type="button"
-            onclick="openSecurityModal()"
-            title="Режим охраны"
-            class="relative h-11 px-3 rounded-2xl liquid-glass flex items-center gap-1.5 text-xs font-bold cursor-pointer hover:scale-105 active:scale-95"
+            onclick="openGuardModal()"
+            class="h-11 px-3 rounded-2xl liquid-glass flex items-center gap-1.5 text-xs font-extrabold cursor-pointer hover:scale-105"
           >
-            <span id="security-lamp" class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-            <svg class="w-4 h-4 text-blue-600 dark:text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-            <span id="security-top-label" class="hidden sm:inline">Охрана</span>
+            <span id="guard-dot" class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+            <span id="guard-label">Охрана: Выкл</span>
           </button>
 
+          <!-- Смена темы -->
           <button
-            id="btn-theme-toggle"
             type="button"
             onclick="toggleTheme()"
-            aria-label="Сменить тему"
-            class="w-11 h-11 rounded-2xl liquid-glass flex items-center justify-center text-blue-700 dark:text-orange-400 cursor-pointer hover:scale-105 active:scale-95"
+            class="w-11 h-11 rounded-2xl liquid-glass flex items-center justify-center text-blue-700 dark:text-orange-400 cursor-pointer"
           >
-            <svg id="icon-moon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
-            <svg id="icon-sun" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2" /><path d="M12 20v2" />
-              <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
-              <path d="M2 12h2" /><path d="M20 12h2" />
-              <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
-            </svg>
+            <span id="theme-icon" class="text-base font-bold">☾</span>
           </button>
-
-          <button
-            id="btn-plus"
-            type="button"
-            onclick="toggleContextMenu('plus')"
-            aria-label="Добавить"
-            class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 to-orange-500 text-white shadow-lg shadow-orange-500/25 flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-transform"
-          >
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-              <path d="M12 5v14" /><path d="M5 12h14" />
-            </svg>
-          </button>
-
-          <button
-            id="btn-gear"
-            type="button"
-            onclick="toggleContextMenu('settings')"
-            aria-label="Быстрые настройки"
-            class="w-11 h-11 rounded-2xl liquid-glass flex items-center justify-center text-blue-700 dark:text-blue-200 cursor-pointer hover:scale-105 active:scale-95"
-          >
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-            </svg>
-          </button>
-
-          <!-- КОНТЕКСТНОЕ МЕНЮ "+" -->
-          <div id="menu-plus" class="hidden absolute right-12 top-14 w-72 rounded-3xl liquid-glass-menu p-2 z-50 animate-pop">
-            <button
-              type="button"
-              onclick="startHubSelectionFlow()"
-              class="w-full p-3 rounded-2xl hover:bg-blue-600/15 dark:hover:bg-blue-500/20 flex items-center gap-3 text-left transition-colors cursor-pointer"
-            >
-              <span class="w-10 h-10 rounded-2xl bg-blue-600/20 border border-blue-400/40 flex items-center justify-center text-blue-600 dark:text-blue-300 shrink-0">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
-                </svg>
-              </span>
-              <div>
-                <div class="text-sm font-bold">Подключить хаб (BLE + код)</div>
-                <div class="text-[11px] text-slate-600 dark:text-blue-200/75">Arduino Uno R4 WiFi</div>
-              </div>
-            </button>
-            <div class="h-px bg-white/30 my-1 mx-2"></div>
-            <button
-              type="button"
-              onclick="startDeviceScanFlow()"
-              class="w-full p-3 rounded-2xl hover:bg-orange-500/15 flex items-center gap-3 text-left transition-colors cursor-pointer"
-            >
-              <span class="w-10 h-10 rounded-2xl bg-orange-500/20 border border-orange-400/40 flex items-center justify-center text-orange-500 shrink-0">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
-                </svg>
-              </span>
-              <div>
-                <div class="text-sm font-bold">Поиск устройств (Лупа)</div>
-                <div class="text-[11px] text-slate-600 dark:text-blue-200/75">Термомитор, датчик движения, RGB</div>
-              </div>
-            </button>
-          </div>
-
-          <!-- КОНТЕКСТНОЕ МЕНЮ "⚙️" -->
-          <div id="menu-settings" class="hidden absolute right-0 top-14 w-72 rounded-3xl liquid-glass-menu p-3 z-50 animate-pop space-y-3">
-            <div class="flex items-center justify-between px-1">
-              <span class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-orange-300">Настройки хаба</span>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-600 dark:text-orange-300 font-semibold">ASUNCOS</span>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-white/25 dark:bg-white/5 border border-white/30 flex items-center justify-between">
-              <span class="text-xs font-semibold">Тема сайта</span>
-              <button type="button" onclick="toggleTheme()" class="px-3 py-1 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer">
-                <span id="menu-theme-badge">Тёмная</span>
-              </button>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-white/25 dark:bg-white/5 border border-white/30 space-y-1.5 text-xs">
-              <div class="font-semibold">Восход / Закат экрана TFT</div>
-              <div class="flex items-center gap-2">
-                <input id="sunrise-input" type="number" min="0" max="23" value="7" class="w-16 px-2 py-1 rounded-xl bg-white/50 dark:bg-white/10 text-center font-bold" />
-                <span>—</span>
-                <input id="sunset-input" type="number" min="0" max="23" value="19" class="w-16 px-2 py-1 rounded-xl bg-white/50 dark:bg-white/10 text-center font-bold" />
-                <button type="button" onclick="syncTimeToHub()" class="ml-auto px-2.5 py-1 rounded-xl bg-orange-500 text-white font-bold cursor-pointer">OK</button>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </header>
 
     <!-- БАННЕР ТРЕВОГИ -->
     <div id="alarm-banner" class="hidden px-4 sm:px-6 mt-2">
-      <div class="max-w-5xl mx-auto rounded-3xl bg-red-600/90 text-white border border-red-300/60 shadow-xl shadow-red-600/30 p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="w-4 h-4 rounded-full bg-white animate-ping shrink-0"></span>
-          <div>
-            <div class="text-sm font-extrabold">ТРЕВОГА ОХРАНЫ!</div>
-            <div class="text-xs text-red-100">Сработал датчик движения или порог температуры</div>
-          </div>
-        </div>
-        <button type="button" onclick="dismissAlarm()" class="px-3.5 py-1.5 rounded-xl bg-white text-red-600 text-xs font-extrabold cursor-pointer">
-          Сбросить тревогу
+      <div class="max-w-5xl mx-auto rounded-3xl bg-red-600 text-white p-4 shadow-xl flex items-center justify-between gap-3">
+        <div class="font-extrabold text-sm">ТРЕВОГА ОХРАНЫ! Температура вышла за заданный порог</div>
+        <button type="button" onclick="resetHubAlarm()" class="px-4 py-1.5 rounded-xl bg-white text-red-600 text-xs font-extrabold cursor-pointer">
+          Сбросить
         </button>
       </div>
     </div>
 
-    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <!-- ОСНОВНОЙ ЭКРАН -->
     <main class="flex-1 px-4 sm:px-6 pt-3">
-      <div class="max-w-5xl mx-auto">
-        <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
-        <section id="tab-home" class="space-y-6">
-          <!-- Карточка состояния хаба -->
-          <div id="connected-hub-card" class="rounded-3xl liquid-glass p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-orange-500 text-white flex items-center justify-center shadow-md font-extrabold text-xs">
-                  3.4v
-                </div>
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-extrabold text-sm sm:text-base">Arduino Uno R4 WiFi • Home Assistent</span>
-                    <span id="ble-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600/15 text-blue-700 dark:text-blue-200 border border-blue-400/30">
-                      BLE: Ожидание
-                    </span>
-                  </div>
-                  <div class="text-xs text-slate-600 dark:text-blue-200/75 mt-0.5">
-                    Код с экрана: <b id="hub-code-display">не сгенерирован</b> • Плиток на TFT: <b id="tft-tiles-count">0 / 4</b>
-                  </div>
-                </div>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="startHubSelectionFlow()" class="px-3.5 py-2 rounded-2xl bg-white/35 dark:bg-white/10 border border-white/40 text-xs font-bold cursor-pointer">
-                  Ввести код / Wi-Fi
-                </button>
-                <button type="button" onclick="pushTilesToHub()" class="px-4 py-2 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow cursor-pointer">
-                  На экран TFT
-                </button>
-              </div>
+      <div class="max-w-5xl mx-auto space-y-6">
+        <!-- Карточка хаба Arduino Uno R4 WiFi -->
+        <div class="rounded-3xl liquid-glass p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold">Arduino Uno R4 WiFi</span>
+              <span id="wifi-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600/15 text-blue-700 dark:text-blue-200">
+                Wi-Fi: не настроен
+              </span>
+            </div>
+            <div class="text-xs opacity-80">
+              Режим охраны на плате: <b id="hub-guard-text">Выключен</b> • Экран: <b>Стекло + Транслит</b>
             </div>
           </div>
-
-          <!-- Заголовок раздела квадратиков / устройств -->
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-lg sm:text-xl font-extrabold">Квадратики и устройства дома</h2>
-              <p id="devices-counter-sub" class="text-xs text-slate-600 dark:text-blue-200/75">Добавлено устройств: 0 (на экране TFT первым всегда идёт время)</p>
-            </div>
-            <button
-              type="button"
-              onclick="startDeviceScanFlow()"
-              class="px-3.5 py-2 rounded-2xl liquid-glass text-xs font-bold text-orange-600 dark:text-orange-300 hover:scale-105 cursor-pointer flex items-center gap-1.5"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <span>Найти</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openWifiSetupModal()" class="px-4 py-2.5 rounded-2xl bg-blue-600 text-white text-xs font-extrabold cursor-pointer">
+              Настроить Wi-Fi хаба
+            </button>
+            <button type="button" onclick="openMagicSheet()" class="px-4 py-2.5 rounded-2xl liquid-glass text-xs font-extrabold text-orange-600 dark:text-orange-300 cursor-pointer">
+              + Поиск ESP32
             </button>
           </div>
+        </div>
 
-          <!-- Пустое состояние -->
-          <div id="empty-devices-state" class="rounded-3xl liquid-glass p-8 text-center space-y-3">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-orange-500/20 border border-orange-400/40 flex items-center justify-center text-orange-500 font-extrabold text-2xl">
-              !
+        <!-- Крупная карточка реального термометра ESP32 -->
+        <div id="thermometer-card" class="rounded-3xl liquid-glass p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-5">
+            <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-orange-500 to-blue-600 text-white flex items-center justify-center shadow-lg shrink-0">
+              <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+              </svg>
             </div>
-            <div class="font-bold text-base">Устройства не подключены</div>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-blue-200/75 max-w-md mx-auto">
-              Нажмите любую кнопку на хабе, чтобы получить код, подключите плату по <b>BLE Хаб</b> и запустите <b>Поиск устройств</b> (на экране появится лупа).
-            </p>
-          </div>
-
-          <!-- Сетка квадратиков -->
-          <div id="devices-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-          <!-- Избранное -->
-          <div id="favorites-section" class="hidden pt-2">
-            <div class="flex items-center justify-between mb-3.5">
-              <div class="flex items-center gap-2">
-                <span class="w-8 h-8 rounded-2xl bg-orange-500/20 border border-orange-400/40 text-orange-500 flex items-center justify-center">★</span>
-                <h3 class="text-base sm:text-lg font-extrabold">Избранное</h3>
-              </div>
-              <span id="favorites-count-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-600 dark:text-orange-300">0</span>
-            </div>
-            <div id="favorites-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-          </div>
-        </section>
-
-        <!-- ВКЛАДКА 2: СЦЕНАРИИ -->
-        <section id="tab-scenarios" class="hidden space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg sm:text-xl font-extrabold">Сценарии</h2>
-              <p class="text-xs text-slate-600 dark:text-blue-200/75">Автоматическое управление квадратиками и RGB-модулем</p>
+              <div class="flex items-center gap-2">
+                <span id="temp-device-title" class="text-lg sm:text-xl font-extrabold">Termomitor ESP32</span>
+                <span id="temp-pair-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-orange-500/20 text-orange-600 dark:text-orange-300">
+                  Ожидание подключения
+                </span>
+              </div>
+              <div class="text-xs opacity-75 mt-1">
+                Влажность: <b id="temp-hum-val">--%</b> • Связь через хаб Arduino Uno R4 WiFi
+              </div>
             </div>
-            <button type="button" onclick="openCreateScenarioModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-orange-500 text-white text-xs font-bold shadow-lg cursor-pointer">
-              + Новый сценарий
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="text-right">
+              <div id="temp-big-val" class="text-4xl sm:text-5xl font-black text-orange-500 tracking-tight">
+                --.-°C
+              </div>
+              <div class="text-[11px] font-bold opacity-70">Реальное значение</div>
+            </div>
+            <button type="button" onclick="openRenameModal()" class="px-3.5 py-2 rounded-2xl liquid-glass text-xs font-extrabold cursor-pointer">
+              Имя
             </button>
           </div>
-          <div id="scenarios-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        </section>
-
-        <!-- ВКЛАДКА 3: НАСТРОЙКИ -->
-        <section id="tab-settings" class="hidden space-y-5">
-          <div class="rounded-3xl liquid-glass p-6 sm:p-8 text-center space-y-4 max-w-2xl mx-auto">
-            <div class="w-16 h-16 mx-auto rounded-3xl bg-orange-500/20 border border-orange-400/50 text-orange-500 flex items-center justify-center text-2xl">
-              🔒
-            </div>
-            <h2 class="text-xl font-extrabold">Настройки аккаунта закрыты</h2>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-blue-200/75 max-w-md mx-auto">
-              Управление временем восхода/заката TFT-экрана и темой доступно через кнопку <b>⚙️</b> в правом верхнем углу.
-            </p>
-          </div>
-        </section>
+        </div>
       </div>
     </main>
-
-    <!-- НИЖНИЙ NOW BAR -->
-    <nav class="fixed bottom-5 left-0 right-0 z-40 px-4 pointer-events-none">
-      <div class="max-w-md mx-auto rounded-full liquid-glass-menu p-1.5 flex items-center justify-between gap-1 pointer-events-auto">
-        <button id="nav-home" type="button" onclick="switchTab('home')" class="flex-1 py-2.5 px-3 rounded-full bg-gradient-to-r from-blue-600 to-orange-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
-          <span>Главная</span>
-        </button>
-        <button id="nav-scenarios" type="button" onclick="switchTab('scenarios')" class="flex-1 py-2.5 px-3 rounded-full text-xs font-bold text-slate-700 dark:text-blue-100 hover:bg-white/25 dark:hover:bg-white/10 flex items-center justify-center gap-1.5 cursor-pointer">
-          <span>Сценарии</span>
-        </button>
-        <button id="nav-settings" type="button" onclick="switchTab('settings')" class="flex-1 py-2.5 px-3 rounded-full text-xs font-bold text-slate-700 dark:text-blue-100 hover:bg-white/25 dark:hover:bg-white/10 flex items-center justify-center gap-1.5 cursor-pointer">
-          <span>Настройки</span>
-        </button>
-      </div>
-    </nav>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО -->
-  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-xs p-4 flex items-center justify-center overflow-y-auto">
-    <div id="modal-card" class="w-full max-w-lg rounded-3xl liquid-glass-menu p-5 sm:p-6 animate-pop my-auto max-h-[90vh] overflow-y-auto"></div>
+  <!-- МАГИЯ КАК НА IPHONE: ВСПЛЫВАЮЩАЯ ШТОРКА ПОДКЛЮЧЕНИЯ НОВОГО УСТРОЙСТВА -->
+  <div id="magic-sheet-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-[32px] liquid-glass-menu p-6 relative animate-sheet text-center space-y-5">
+      <!-- Крестик закрытия -->
+      <button
+        type="button"
+        onclick="dismissMagicSheet()"
+        aria-label="Закрыть"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/40 dark:bg-white/10 flex items-center justify-center font-extrabold text-sm cursor-pointer hover:scale-105"
+      >
+        ✕
+      </button>
+
+      <div class="text-xs font-extrabold uppercase tracking-widest text-blue-600 dark:text-orange-300">
+        ASUNCOS • Новое устройство рядом
+      </div>
+
+      <h3 class="text-xl font-black">Подключить новое устройство</h3>
+
+      <!-- Анимированная иконка термометра (и значки других типов) -->
+      <div class="py-3 flex flex-col items-center justify-center gap-3">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-orange-500/25 to-blue-600/25 border border-white/60 flex items-center justify-center shadow-xl float-icon">
+          <svg class="w-12 h-12 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-3 text-xs opacity-60">
+          <span>🌡️ Термометр</span>
+          <span>•</span>
+          <span>📷 Камера</span>
+          <span>•</span>
+          <span>💡 Лампочка</span>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <input
+          id="magic-device-name"
+          type="text"
+          value="Termomitor"
+          placeholder="Название устройства"
+          class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-white/10 border border-white/60 text-center text-sm font-extrabold"
+        />
+        <p class="text-xs opacity-75">ESP32 моргает в режиме подключения рядом с хабом</p>
+      </div>
+
+      <button
+        type="button"
+        onclick="confirmMagicConnect()"
+        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-orange-500 text-white text-sm font-extrabold shadow-lg cursor-pointer hover:opacity-95"
+      >
+        Подключить
+      </button>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО НАСТРОЕК (WI-FI / ОХРАНА / ИМЯ) -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-xs p-4 flex items-center justify-center">
+    <div id="modal-card" class="w-full max-w-md rounded-3xl liquid-glass-menu p-6 space-y-4"></div>
   </div>
 
   <!-- ТОСТ -->
   <div id="toast-box" class="hidden fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-[60] pointer-events-none">
-    <div class="rounded-2xl liquid-glass-menu px-4 py-3 text-xs sm:text-sm font-bold shadow-xl border border-orange-400/50 flex items-center gap-2.5 animate-pop">
+    <div class="rounded-2xl liquid-glass-menu px-4 py-3 text-xs sm:text-sm font-bold shadow-xl border border-orange-400/50 flex items-center gap-2.5">
       <span class="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0"></span>
       <span id="toast-text"></span>
     </div>
@@ -424,562 +289,255 @@
     const BLE_STATE_UUID   = '19b10002-e8f2-537e-4f6c-d104768a1214';
 
     const state = {
-      darkMode: false,
-      activeTab: 'home',
-      bleDevice: null,
-      bleCmdChar: null,
-      bleConnected: false,
-      hubPairCode: '',
-      wifiSsid: 'Home_WiFi',
-      securityArmed: false,
-      alarmActive: false,
-      devices: [],
-      scenarios: [
-        { id: 'sc-1', name: 'Холодно → Синий RGB на хабе', condition: 'Температура < 18°C', action: 'RGB хаба: Синий' },
-        { id: 'sc-2', name: 'Вечер → Оранжевый уют', condition: 'После 19:00', action: 'RGB хаба: Оранжевый' },
-      ],
-      pendingFoundDevice: null,
-      activeDeviceModalId: null,
-      activeDeviceModalTab: 'control',
+      dark: false,
+      bleCmd: null,
+      connected: false,
+      tempPaired: false,
+      magicDismissed: false,
+      deviceName: 'Termomitor',
+      temp: null,
+      hum: null,
+      armed: false,
+      alarm: false,
+      maxTemp: 32,
+      minTemp: 10,
+      wifiIp: '',
     };
 
     function showToast(msg) {
       const box = document.getElementById('toast-box');
-      const txt = document.getElementById('toast-text');
-      txt.textContent = msg;
+      document.getElementById('toast-text').textContent = msg;
       box.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    function toggleTheme() {
+      state.dark = !state.dark;
+      document.documentElement.classList.toggle('dark', state.dark);
+      document.getElementById('theme-icon').textContent = state.dark ? '☀' : '☾';
     }
 
     function closeModal() {
       document.getElementById('modal-overlay').classList.add('hidden');
-      document.getElementById('modal-card').innerHTML = '';
-      state.activeDeviceModalId = null;
     }
 
-    function toggleContextMenu(which) {
-      const p = document.getElementById('menu-plus');
-      const s = document.getElementById('menu-settings');
-      if (which === 'plus') { s.classList.add('hidden'); p.classList.toggle('hidden'); }
-      else { p.classList.add('hidden'); s.classList.toggle('hidden'); }
-    }
-
-    document.addEventListener('click', (e) => {
-      if (!document.getElementById('menu-plus').contains(e.target) && !document.getElementById('btn-plus').contains(e.target)) {
-        document.getElementById('menu-plus').classList.add('hidden');
-      }
-      if (!document.getElementById('menu-settings').contains(e.target) && !document.getElementById('btn-gear').contains(e.target)) {
-        document.getElementById('menu-settings').classList.add('hidden');
-      }
-    });
-
-    function toggleTheme() {
-      state.darkMode = !state.darkMode;
-      document.documentElement.classList.toggle('dark', state.darkMode);
-      document.getElementById('icon-moon').classList.toggle('hidden', state.darkMode);
-      document.getElementById('icon-sun').classList.toggle('hidden', !state.darkMode);
-      document.getElementById('menu-theme-badge').textContent = state.darkMode ? 'Светлая' : 'Тёмная';
-    }
-
-    function switchTab(tab) {
-      state.activeTab = tab;
-      document.getElementById('tab-home').classList.toggle('hidden', tab !== 'home');
-      document.getElementById('tab-scenarios').classList.toggle('hidden', tab !== 'scenarios');
-      document.getElementById('tab-settings').classList.toggle('hidden', tab !== 'settings');
-      const activeCls = 'flex-1 py-2.5 px-3 rounded-full bg-gradient-to-r from-blue-600 to-orange-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md cursor-pointer';
-      const idleCls = 'flex-1 py-2.5 px-3 rounded-full text-xs font-bold text-slate-700 dark:text-blue-100 hover:bg-white/25 dark:hover:bg-white/10 flex items-center justify-center gap-1.5 cursor-pointer';
-      document.getElementById('nav-home').className = tab === 'home' ? activeCls : idleCls;
-      document.getElementById('nav-scenarios').className = tab === 'scenarios' ? activeCls : idleCls;
-      document.getElementById('nav-settings').className = tab === 'settings' ? activeCls : idleCls;
-      if (tab === 'scenarios') renderScenarios();
-    }
-
-    // ================= WEB BLUETOOTH СВЯЗЬ С ARDUINO UNO R4 WIFI =================
-    async function sendBleCommand(cmdStr) {
-      if (!state.bleCmdChar) return false;
+    async function sendCmd(str) {
+      if (!state.bleCmd) return;
       try {
-        const enc = new TextEncoder();
-        await state.bleCmdChar.writeValue(enc.encode(cmdStr));
-        return true;
+        await state.bleCmd.writeValue(new TextEncoder().encode(str));
       } catch (e) {
-        console.warn('BLE write error:', e);
-        return false;
+        console.warn(e);
       }
     }
 
-    async function connectArduinoBluetooth() {
+    // Поиск ближайшего хаба Arduino Uno R4 WiFi
+    async function findNearestHub() {
       if (!navigator.bluetooth) {
-        showToast('Web Bluetooth не поддерживается в этом браузере (используйте Chrome/Edge)');
+        showToast('Откройте сайт в Google Chrome или Edge по http://localhost');
         return;
       }
       try {
-        showToast('Выберите «HomeAssistent-R4» в окне Bluetooth...');
         const device = await navigator.bluetooth.requestDevice({
           filters: [{ namePrefix: 'HomeAssistent' }],
           optionalServices: [BLE_SERVICE_UUID],
         });
-        state.bleDevice = device;
-        device.addEventListener('gattserverdisconnected', () => {
-          state.bleConnected = false;
-          state.bleCmdChar = null;
-          document.getElementById('hub-status-dot').className = 'w-2 h-2 rounded-full bg-red-500';
-          document.getElementById('hub-status-text').textContent = 'Bluetooth отключён';
-          document.getElementById('ble-badge').textContent = 'BLE: Отключён';
-          showToast('Плата отсоединена');
-        });
-
         const server = await device.gatt.connect();
         const service = await server.getPrimaryService(BLE_SERVICE_UUID);
-        state.bleCmdChar = await service.getCharacteristic(BLE_CMD_UUID);
+        state.bleCmd = await service.getCharacteristic(BLE_CMD_UUID);
         const stateChar = await service.getCharacteristic(BLE_STATE_UUID);
 
         await stateChar.startNotifications();
         stateChar.addEventListener('characteristicvaluechanged', (ev) => {
-          const text = new TextDecoder().decode(ev.target.value);
-          // Пример: CODE:482910|CNT:0
-          const codeMatch = text.match(/CODE:(\d{6})/);
-          if (codeMatch) {
-            state.hubPairCode = codeMatch[1];
-            document.getElementById('hub-code-display').textContent = state.hubPairCode;
-            showToast(`Код с экрана хаба: ${state.hubPairCode}`);
-          }
+          const raw = new TextDecoder().decode(ev.target.value);
+          parseHubTelemetry(raw);
         });
 
-        state.bleConnected = true;
+        state.connected = true;
         document.getElementById('hub-status-dot').className = 'w-2 h-2 rounded-full bg-emerald-500';
-        document.getElementById('hub-status-text').textContent = 'Arduino Uno R4 WiFi • Подключено по BLE';
-        document.getElementById('ble-badge').textContent = 'BLE: Подключено';
-        document.getElementById('ble-btn-label').textContent = 'BLE Онлайн';
+        document.getElementById('hub-status-text').textContent = 'Ближайший хаб подключён';
 
-        await syncTimeToHub();
-        if (state.devices.length > 0) await pushTilesToHub();
-        showToast('Хаб Arduino Uno R4 WiFi подключён!');
-      } catch (err) {
-        showToast('Подключение BLE отменено');
+        // Синхронизируем время с хабом
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        await sendCmd(`TIME:${hh}:${mm}:${ss}|SUN:07:19`);
+
+        showToast('Хаб найден и подключён!');
+      } catch (e) {
+        showToast('Поиск хаба отменён');
       }
     }
 
-    async function syncTimeToHub() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      const ss = String(now.getSeconds()).padStart(2, '0');
-      const sr = String(document.getElementById('sunrise-input')?.value || 7).padStart(2, '0');
-      const ssH = String(document.getElementById('sunset-input')?.value || 19).padStart(2, '0');
-      await sendBleCommand(`TIME:${hh}:${mm}:${ss}|SUN:${sr}:${ssH}`);
+    function parseHubTelemetry(raw) {
+      // TEMP:23.5|HUM:45|PAIR:1|MAGIC:1|ARM:1|ALARM:0|WIFI:1|IP:192.168.1.50
+      const parts = {};
+      raw.split('|').forEach((kv) => {
+        const idx = kv.indexOf(':');
+        if (idx > 0) parts[kv.slice(0, idx)] = kv.slice(idx + 1);
+      });
+
+      if (parts.TEMP !== undefined) {
+        state.temp = parseFloat(parts.TEMP);
+        document.getElementById('temp-big-val').textContent = `${state.temp.toFixed(1)}°C`;
+      }
+      if (parts.HUM !== undefined) {
+        state.hum = parts.HUM;
+        document.getElementById('temp-hum-val').textContent = `${state.hum}%`;
+      }
+      if (parts.PAIR !== undefined) {
+        state.tempPaired = parts.PAIR === '1';
+        document.getElementById('temp-pair-badge').textContent = state.tempPaired ? 'Подключено' : 'Ожидание подключения';
+        if (state.tempPaired) {
+          document.getElementById('magic-sheet-overlay').classList.add('hidden');
+        }
+      }
+      if (parts.MAGIC === '1' && !state.tempPaired && !state.magicDismissed) {
+        openMagicSheet();
+      }
+      if (parts.ARM !== undefined) {
+        state.armed = parts.ARM === '1';
+        updateGuardUi();
+      }
+      if (parts.ALARM !== undefined) {
+        state.alarm = parts.ALARM === '1';
+        document.getElementById('alarm-banner').classList.toggle('hidden', !state.alarm);
+      }
+      if (parts.WIFI === '1' && parts.IP) {
+        state.wifiIp = parts.IP;
+        document.getElementById('wifi-badge').textContent = `Wi-Fi: ${parts.IP}`;
+      }
     }
 
-    async function pushTilesToHub() {
-      const list = state.devices.slice(0, 4);
-      document.getElementById('tft-tiles-count').textContent = `${list.length} / 4`;
-      if (!state.bleConnected) {
-        showToast('Сначала подключите хаб через кнопку «BLE Хаб»');
-        return;
-      }
-      if (list.length === 0) {
-        await sendBleCommand('CLEAR');
-        return;
-      }
-      for (let i = 0; i < list.length; i++) {
-        const d = list[i];
-        const typeNum = d.type === 'temp' ? 1 : d.type === 'motion' ? 2 : d.type === 'bulb' ? 3 : 4;
-        const valText =
-          d.type === 'temp'
-            ? `${d.value.toFixed(1)}C`
-            : d.type === 'bulb'
-            ? (d.isOn ? d.colorName : 'VYKL')
-            : d.isOn
-            ? 'OK'
-            : 'VYKL';
-        const onFlag = d.isOn === false ? 0 : 1;
-        await sendBleCommand(`TILE:${i}|${typeNum}|${d.name}|${valText}|${onFlag}`);
-      }
-      showToast('Квадратики обновлены на экране TFT');
+    // Магия как на iPhone
+    function openMagicSheet() {
+      state.magicDismissed = false;
+      document.getElementById('magic-sheet-overlay').classList.remove('hidden');
     }
 
-    // ================= ВВОД КОДА С ЭКРАНА ХАБА И WI-FI =================
-    function startHubSelectionFlow() {
-      document.getElementById('menu-plus').classList.add('hidden');
+    async function dismissMagicSheet() {
+      state.magicDismissed = true;
+      document.getElementById('magic-sheet-overlay').classList.add('hidden');
+      await sendCmd('DISMISS_MAGIC');
+      // Через 7 секунд разрешаем повторное появление, если устройство ещё не подключено
+      setTimeout(() => { state.magicDismissed = false; }, 7000);
+    }
+
+    async function confirmMagicConnect() {
+      const customName = document.getElementById('magic-device-name').value.trim() || 'Termomitor';
+      state.deviceName = customName;
+      document.getElementById('temp-device-title').textContent = customName;
+      await sendCmd(`NAME:${customName}`);
+      await sendCmd('PAIR_TEMP');
+      state.tempPaired = true;
+      document.getElementById('temp-pair-badge').textContent = 'Подключено';
+      document.getElementById('magic-sheet-overlay').classList.add('hidden');
+      showToast(`Устройство «${customName}» подключено!`);
+    }
+
+    // Настройка реального Wi-Fi на хабе
+    function openWifiSetupModal() {
       document.getElementById('modal-card').innerHTML = `
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h3 class="text-lg font-extrabold">Привязка хаба Arduino Uno R4 WiFi</h3>
-            <p class="text-xs opacity-75">Нажмите любую кнопку на плате и введите код с экрана</p>
-          </div>
-          <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/30 dark:bg-white/10 flex items-center justify-center font-bold cursor-pointer">✕</button>
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold">Подключить хаб к Wi-Fi</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/30 font-bold cursor-pointer">✕</button>
         </div>
-        <form onsubmit="submitHubPairCode(event)" class="space-y-3.5 text-xs">
+        <form onsubmit="submitHubWifi(event)" class="space-y-3 text-xs">
           <div>
-            <label class="block font-bold mb-1">Код с экрана хаба (6 цифр)</label>
-            <input id="input-pair-code" type="text" maxlength="6" required value="${state.hubPairCode}" placeholder="Например: 482910" class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-white/10 border border-white/60 text-base font-extrabold tracking-widest text-center" />
-          </div>
-          <div>
-            <label class="block font-bold mb-1">Сеть Wi-Fi для привязки</label>
-            <input id="input-wifi-ssid" type="text" required value="${state.wifiSsid}" class="w-full px-4 py-2.5 rounded-2xl bg-white/50 dark:bg-white/10 border border-white/60 font-bold" />
+            <label class="block font-bold mb-1">Имя сети Wi-Fi (SSID)</label>
+            <input id="wifi-ssid" type="text" required placeholder="Название роутера" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/50 dark:bg-white/10 border border-white/60 font-bold" />
           </div>
           <div>
             <label class="block font-bold mb-1">Пароль Wi-Fi</label>
-            <input id="input-wifi-pass" type="password" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-2xl bg-white/50 dark:bg-white/10 border border-white/60 font-bold" />
+            <input id="wifi-pass" type="password" placeholder="Пароль" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/50 dark:bg-white/10 border border-white/60 font-bold" />
           </div>
-          <div class="flex gap-2 pt-1">
-            <button type="button" onclick="connectArduinoBluetooth()" class="px-4 py-3 rounded-2xl bg-blue-600 text-white font-extrabold cursor-pointer">
-              Подключить BLE
-            </button>
-            <button type="submit" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-orange-500 text-white font-extrabold cursor-pointer">
-              Привязать и открыть поиск
-            </button>
-          </div>
-        </form>
-      `;
-      document.getElementById('modal-overlay').classList.remove('hidden');
-    }
-
-    function submitHubPairCode(e) {
-      e.preventDefault();
-      const code = document.getElementById('input-pair-code').value.trim();
-      const ssid = document.getElementById('input-wifi-ssid').value.trim();
-      if (code.length < 4) {
-        showToast('Введите код с экрана платы');
-        return;
-      }
-      state.hubPairCode = code;
-      state.wifiSsid = ssid || 'Home_WiFi';
-      document.getElementById('hub-code-display').textContent = code;
-      showToast(`Код ${code} подтверждён! Запускаем поиск устройств...`);
-      startDeviceScanFlow();
-    }
-
-    // ================= ПОИСК УСТРОЙСТВ С ЛУПОЙ + ПЕРЕИМЕНОВАНИЕ =================
-    async function startDeviceScanFlow() {
-      document.getElementById('menu-plus').classList.add('hidden');
-      await sendBleCommand('SCAN:1');
-
-      document.getElementById('modal-card').innerHTML = `
-        <div class="py-7 text-center space-y-4">
-          <div class="w-16 h-16 mx-auto rounded-3xl bg-blue-600/15 border border-orange-400/50 flex items-center justify-center text-orange-500 loupe-anim">
-            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-          </div>
-          <div class="text-base font-extrabold">Поиск устройств по Bluetooth...</div>
-          <div class="text-xs opacity-75">На экране хаба отображается лупа. Ищем включённые модули рядом...</div>
-        </div>
-      `;
-      document.getElementById('modal-overlay').classList.remove('hidden');
-
-      setTimeout(async () => {
-        await sendBleCommand('SCAN:0');
-        renderFoundDevicesList();
-      }, 1700);
-    }
-
-    function renderFoundDevicesList() {
-      const foundPresets = [
-        { type: 'temp', defaultName: 'Термомитор', desc: 'BLE датчик температуры (можно переименовать)' },
-        { type: 'motion', defaultName: 'Датчик движения', desc: 'Контроль присутствия и тревоги' },
-        { type: 'bulb', defaultName: 'RGB лампочка хаба', desc: 'Управление цветом на модуле хаба' },
-      ];
-
-      document.getElementById('modal-card').innerHTML = `
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h3 class="text-lg font-extrabold">Найдены устройства</h3>
-            <p class="text-xs opacity-75">Выберите устройство — можно сразу задать своё имя</p>
-          </div>
-          <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/30 dark:bg-white/10 flex items-center justify-center font-bold cursor-pointer">✕</button>
-        </div>
-        <div class="space-y-2.5">
-          ${foundPresets
-            .map(
-              (item) => `
-              <button type="button" onclick="askRenameBeforeAdd('${item.type}', '${item.defaultName}')" class="w-full p-3.5 rounded-2xl bg-white/30 dark:bg-white/10 hover:bg-orange-500/15 border border-white/45 flex items-center justify-between text-left cursor-pointer">
-                <div>
-                  <div class="font-extrabold text-sm">${item.defaultName}</div>
-                  <div class="text-xs opacity-75">${item.desc}</div>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold">Выбрать</span>
-              </button>
-            `
-            )
-            .join('')}
-        </div>
-      `;
-    }
-
-    function askRenameBeforeAdd(type, defaultName) {
-      state.pendingFoundDevice = { type, defaultName };
-      document.getElementById('modal-card').innerHTML = `
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h3 class="text-lg font-extrabold">Найдено: «${defaultName}»</h3>
-            <p class="text-xs opacity-75">Оставьте стандартное название или переименуйте квадратик</p>
-          </div>
-          <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/30 dark:bg-white/10 flex items-center justify-center font-bold cursor-pointer">✕</button>
-        </div>
-        <form onsubmit="confirmAddTileDevice(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold mb-1.5">Название на сайте и на экране хаба</label>
-            <input id="rename-device-input" type="text" required value="${defaultName}" class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-white/10 border border-white/60 text-sm font-extrabold" />
-          </div>
-          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-orange-500 text-white text-sm font-extrabold cursor-pointer">
-            Добавить квадратик на экран
+          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-orange-500 text-white font-extrabold cursor-pointer">
+            Подключить плату к Wi-Fi
           </button>
         </form>
       `;
-    }
-
-    async function confirmAddTileDevice(e) {
-      e.preventDefault();
-      const name = document.getElementById('rename-device-input').value.trim();
-      if (!name || !state.pendingFoundDevice) return;
-      const { type } = state.pendingFoundDevice;
-
-      const dev = {
-        id: 'tile-' + Date.now(),
-        type,
-        name,
-        favorite: false,
-        isOn: true,
-      };
-      if (type === 'temp') {
-        dev.value = 23.4;
-      } else if (type === 'bulb') {
-        dev.colorName = 'Оранжевый';
-        dev.rgb = [255, 110, 0];
-        await sendBleCommand('RGB:255,110,0');
-      }
-
-      state.devices.push(dev);
-      renderDevices();
-      closeModal();
-      await pushTilesToHub();
-      showToast(`Добавлено: «${name}»`);
-    }
-
-    // ================= РЕНДЕР КВАДРАТИКОВ НА САЙТЕ =================
-    function buildTileCard(dev) {
-      let badge = '';
-      let sub = '';
-      if (dev.type === 'temp') {
-        badge = `<span class="text-lg font-extrabold text-orange-500">${dev.value.toFixed(1)}°C</span>`;
-        sub = `<div class="mt-2 text-xs opacity-75">Квадратик температуры на TFT</div>`;
-      } else if (dev.type === 'bulb') {
-        badge = `<button type="button" onclick="event.stopPropagation(); toggleTilePower('${dev.id}')" class="px-3 py-1 rounded-full text-xs font-extrabold cursor-pointer ${dev.isOn ? 'bg-orange-500 text-white' : 'bg-white/35'}">${dev.isOn ? 'Вкл' : 'Выкл'}</button>`;
-        sub = `<div class="mt-2 text-xs opacity-75">Цвет RGB: <b>${dev.colorName}</b></div>`;
-      } else {
-        badge = `<button type="button" onclick="event.stopPropagation(); toggleTilePower('${dev.id}')" class="px-3 py-1 rounded-full text-xs font-extrabold cursor-pointer ${dev.isOn ? 'bg-blue-600 text-white' : 'bg-white/35'}">${dev.isOn ? 'Вкл' : 'Выкл'}</button>`;
-        sub = `<div class="mt-2 text-xs opacity-75">Контроль зоны</div>`;
-      }
-
-      return `
-        <div onclick="openDeviceModal('${dev.id}')" class="rounded-3xl liquid-glass p-5 cursor-pointer hover:scale-[1.02] flex flex-col justify-between">
-          <div class="flex items-start justify-between gap-2">
-            <span class="px-2.5 py-1 rounded-xl bg-blue-600/15 text-blue-700 dark:text-blue-200 text-[11px] font-extrabold">ПЛИТКА TFT</span>
-            ${badge}
-          </div>
-          <div class="mt-4">
-            <div class="flex items-center justify-between gap-2">
-              <div class="font-extrabold text-base truncate">${dev.name}</div>
-              ${dev.favorite ? '<span class="text-orange-500 text-sm">★</span>' : ''}
-            </div>
-            ${sub}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderDevices() {
-      const grid = document.getElementById('devices-grid');
-      const empty = document.getElementById('empty-devices-state');
-      const sub = document.getElementById('devices-counter-sub');
-      const favSec = document.getElementById('favorites-section');
-      const favGrid = document.getElementById('favorites-grid');
-      const favBadge = document.getElementById('favorites-count-badge');
-
-      sub.textContent = `Добавлено устройств: ${state.devices.length} (на экране TFT первым всегда идёт время)`;
-      document.getElementById('tft-tiles-count').textContent = `${Math.min(4, state.devices.length)} / 4`;
-
-      if (state.devices.length === 0) {
-        empty.classList.remove('hidden');
-        grid.innerHTML = '';
-        favSec.classList.add('hidden');
-        return;
-      }
-      empty.classList.add('hidden');
-      grid.innerHTML = state.devices.map(buildTileCard).join('');
-
-      const favs = state.devices.filter((d) => d.favorite);
-      if (favs.length > 0) {
-        favSec.classList.remove('hidden');
-        favBadge.textContent = String(favs.length);
-        favGrid.innerHTML = favs.map(buildTileCard).join('');
-      } else {
-        favSec.classList.add('hidden');
-      }
-    }
-
-    async function toggleTilePower(id) {
-      const dev = state.devices.find((d) => d.id === id);
-      if (!dev) return;
-      dev.isOn = !dev.isOn;
-      if (dev.type === 'bulb') {
-        const [r, g, b] = dev.isOn ? dev.rgb : [0, 0, 0];
-        await sendBleCommand(`RGB:${r},${g},${b}`);
-      }
-      renderDevices();
-      await pushTilesToHub();
-    }
-
-    async function setHubRgbFromSite(id, name, r, g, b) {
-      const dev = state.devices.find((d) => d.id === id);
-      if (!dev) return;
-      dev.isOn = true;
-      dev.colorName = name;
-      dev.rgb = [r, g, b];
-      await sendBleCommand(`RGB:${r},${g},${b}`);
-      renderDevices();
-      openDeviceModal(id);
-      await pushTilesToHub();
-    }
-
-    function openDeviceModal(id) {
-      state.activeDeviceModalId = id;
-      const dev = state.devices.find((d) => d.id === id);
-      if (!dev) return;
-
-      document.getElementById('modal-card').innerHTML = `
-        <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-extrabold truncate">${dev.name}</h3>
-          <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/30 dark:bg-white/10 flex items-center justify-center font-bold cursor-pointer">✕</button>
-        </div>
-        <div class="space-y-3 text-xs">
-          <div>
-            <label class="block font-bold mb-1">Переименовать квадратик</label>
-            <div class="flex gap-2">
-              <input id="modal-rename-tile" type="text" value="${dev.name}" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white/50 dark:bg-white/10 border border-white/60 font-bold" />
-              <button type="button" onclick="renameTile('${dev.id}')" class="px-4 py-2.5 rounded-2xl bg-blue-600 text-white font-extrabold cursor-pointer">Сохранить</button>
-            </div>
-          </div>
-          ${
-            dev.type === 'bulb'
-              ? `<div class="grid grid-cols-3 gap-2 pt-1 font-bold">
-                  <button type="button" onclick="setHubRgbFromSite('${dev.id}', 'Синий', 0, 90, 255)" class="py-2.5 rounded-2xl bg-blue-600 text-white cursor-pointer">Синий</button>
-                  <button type="button" onclick="setHubRgbFromSite('${dev.id}', 'Оранжевый', 255, 110, 0)" class="py-2.5 rounded-2xl bg-orange-500 text-white cursor-pointer">Оранжевый</button>
-                  <button type="button" onclick="setHubRgbFromSite('${dev.id}', 'Белый', 255, 255, 255)" class="py-2.5 rounded-2xl bg-white text-slate-900 cursor-pointer">Белый</button>
-                </div>`
-              : ''
-          }
-          <div class="flex gap-2 pt-2">
-            <button type="button" onclick="toggleFav('${dev.id}')" class="flex-1 py-2.5 rounded-2xl bg-white/30 dark:bg-white/10 border border-white/40 font-extrabold cursor-pointer">
-              ${dev.favorite ? '★ В избранном' : '☆ В избранное'}
-            </button>
-            <button type="button" onclick="removeTile('${dev.id}')" class="px-4 py-2.5 rounded-2xl bg-red-600 text-white font-extrabold cursor-pointer">
-              Удалить
-            </button>
-          </div>
-        </div>
-      `;
       document.getElementById('modal-overlay').classList.remove('hidden');
     }
 
-    async function renameTile(id) {
-      const dev = state.devices.find((d) => d.id === id);
-      const val = document.getElementById('modal-rename-tile')?.value.trim();
-      if (!dev || !val) return;
-      dev.name = val;
-      renderDevices();
-      openDeviceModal(id);
-      await pushTilesToHub();
-      showToast('Название квадратика обновлено');
-    }
-
-    function toggleFav(id) {
-      const dev = state.devices.find((d) => d.id === id);
-      if (!dev) return;
-      dev.favorite = !dev.favorite;
-      renderDevices();
-      openDeviceModal(id);
-    }
-
-    async function removeTile(id) {
-      state.devices = state.devices.filter((d) => d.id !== id);
-      renderDevices();
+    async function submitHubWifi(e) {
+      e.preventDefault();
+      const ssid = document.getElementById('wifi-ssid').value.trim();
+      const pass = document.getElementById('wifi-pass').value;
+      await sendCmd(`WIFI:${ssid}|${pass}`);
       closeModal();
-      await pushTilesToHub();
-      showToast('Квадратик удалён');
+      showToast(`Отправлены настройки Wi-Fi «${ssid}» на хаб`);
     }
 
-    function openSecurityModal() {
+    // Охрана
+    function updateGuardUi() {
+      document.getElementById('guard-dot').className = `w-2.5 h-2.5 rounded-full ${state.armed ? 'bg-emerald-500' : 'bg-blue-500'}`;
+      document.getElementById('guard-label').textContent = state.armed ? 'Охрана: Вкл' : 'Охрана: Выкл';
+      document.getElementById('hub-guard-text').textContent = state.armed ? 'Работает (синий индикатор)' : 'Выключен';
+    }
+
+    function openGuardModal() {
       document.getElementById('modal-card').innerHTML = `
-        <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-extrabold">Охрана дома</h3>
-          <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/30 dark:bg-white/10 flex items-center justify-center font-bold cursor-pointer">✕</button>
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold">Режим охраны хаба</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/30 font-bold cursor-pointer">✕</button>
         </div>
         <div class="space-y-3 text-xs">
-          <button type="button" onclick="state.securityArmed = !state.securityArmed; closeModal(); showToast(state.securityArmed ? 'Охрана включена' : 'Охрана выключена');" class="w-full py-3 rounded-2xl bg-blue-600 text-white font-extrabold cursor-pointer">
-            ${state.securityArmed ? 'Выключить охрану' : 'Включить охрану'}
+          <div class="flex items-center justify-between">
+            <span class="font-bold">Порог тревоги выше (°C):</span>
+            <input id="guard-max" type="number" value="${state.maxTemp}" class="w-20 px-2.5 py-1.5 rounded-xl bg-white/50 dark:bg-white/10 text-right font-extrabold" />
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-bold">Порог тревоги ниже (°C):</span>
+            <input id="guard-min" type="number" value="${state.minTemp}" class="w-20 px-2.5 py-1.5 rounded-xl bg-white/50 dark:bg-white/10 text-right font-extrabold" />
+          </div>
+          <button type="button" onclick="toggleGuardFromSite()" class="w-full py-3 rounded-2xl ${state.armed ? 'bg-orange-500' : 'bg-blue-600'} text-white font-extrabold cursor-pointer">
+            ${state.armed ? 'Выключить охрану' : 'Включить охрану'}
           </button>
         </div>
       `;
       document.getElementById('modal-overlay').classList.remove('hidden');
     }
 
-    function dismissAlarm() {
-      state.alarmActive = false;
+    async function toggleGuardFromSite() {
+      state.maxTemp = Number(document.getElementById('guard-max').value || 32);
+      state.minTemp = Number(document.getElementById('guard-min').value || 10);
+      state.armed = !state.armed;
+      await sendCmd(`GUARD:${state.armed ? 1 : 0}|${state.maxTemp}|${state.minTemp}`);
+      updateGuardUi();
+      closeModal();
+      showToast(state.armed ? 'Охрана включена на хабе' : 'Охрана выключена');
+    }
+
+    async function resetHubAlarm() {
+      state.alarm = false;
       document.getElementById('alarm-banner').classList.add('hidden');
+      await sendCmd('RESET_ALARM');
     }
 
-    function renderScenarios() {
-      document.getElementById('scenarios-list').innerHTML = state.scenarios
-        .map(
-          (sc) => `
-          <div class="rounded-3xl liquid-glass p-5 flex flex-col justify-between gap-3">
-            <div class="space-y-1 text-xs">
-              <div class="font-extrabold text-sm">${sc.name}</div>
-              <div><b>Условие:</b> ${sc.condition}</div>
-              <div><b>Действие:</b> ${sc.action}</div>
-            </div>
-            <button type="button" onclick="showToast('Запущено: ${sc.action}')" class="w-full py-2.5 rounded-2xl bg-blue-600 text-white text-xs font-extrabold cursor-pointer">
-              Запустить
-            </button>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    function openCreateScenarioModal() {
+    function openRenameModal() {
       document.getElementById('modal-card').innerHTML = `
-        <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-extrabold">Новый сценарий</h3>
-          <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/30 dark:bg-white/10 flex items-center justify-center font-bold cursor-pointer">✕</button>
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold">Переименовать термометр</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/30 font-bold cursor-pointer">✕</button>
         </div>
-        <form onsubmit="addScenario(event)" class="space-y-3 text-xs">
-          <input id="sc-n" type="text" required placeholder="Название сценария" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/50 dark:bg-white/10 border border-white/60 font-bold" />
-          <input id="sc-c" type="text" value="Температура < 18°C" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/50 dark:bg-white/10 border border-white/60 font-bold" />
-          <input id="sc-a" type="text" value="RGB хаба: Синий" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/50 dark:bg-white/10 border border-white/60 font-bold" />
-          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-orange-500 text-white font-extrabold cursor-pointer">Сохранить</button>
-        </form>
+        <div class="space-y-3 text-xs">
+          <input id="new-temp-name" type="text" value="${state.deviceName}" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/50 dark:bg-white/10 border border-white/60 font-bold" />
+          <button type="button" onclick="saveNewName()" class="w-full py-3 rounded-2xl bg-blue-600 text-white font-extrabold cursor-pointer">Сохранить</button>
+        </div>
       `;
       document.getElementById('modal-overlay').classList.remove('hidden');
     }
 
-    function addScenario(e) {
-      e.preventDefault();
-      state.scenarios.unshift({
-        id: 'sc-' + Date.now(),
-        name: document.getElementById('sc-n').value.trim(),
-        condition: document.getElementById('sc-c').value.trim(),
-        action: document.getElementById('sc-a').value.trim(),
-      });
-      renderScenarios();
+    async function saveNewName() {
+      const val = document.getElementById('new-temp-name').value.trim();
+      if (!val) return;
+      state.deviceName = val;
+      document.getElementById('temp-device-title').textContent = val;
+      await sendCmd(`NAME:${val}`);
       closeModal();
+      showToast('Название обновлено на сайте и на плате');
     }
-
-    renderDevices();
-    renderScenarios();
   </script>
 </body>
 </html>
